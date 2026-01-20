@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nine Calaruna | Siap Menjelajah Dunia!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            /* Warna Moana */
+            --deep-ocean-blue: #0B132B;
+            --jungle-green: ##0B132B;
+            --sand-beige: ##0B132B;
+            --accent-orange: #87CEEB;
+            --soft-sky-blue: #87CEEB;
+            --dark-wood: #0B132B;
+            --white: #ffffff;
+            --text-light: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--text-light);
+            background-color: var(--deep-ocean-blue); /* Warna dasar dari laut dalam */
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--soft-sky-blue);
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--accent-orange);
+        }
+
+        /* --- Header / Navigation --- */
+        header {
+            background-color: rgba(0, 0, 0, 0.4); /* Transparan gelap */
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i { /* Untuk ikon di logo */
+            color: var(--accent-orange);
+            margin-right: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding-bottom: 5px;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-orange);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3em, 6vw, 5em);
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.6);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: clamp(1em, 2vw, 1.4em);
+            margin-bottom: 40px;
+            color: var(--sand-beige);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-orange);
+            color: var(--white);
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .cta-button:hover {
+            background-color: var(--soft-sky-blue);
+            color: var(--deep-ocean-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        /* --- Sections (About, Services, Contact) --- */
+        section {
+            padding: 80px 50px;
+            text-align: center;
+            position: relative;
+        }
+
+        section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            color: var(--accent-orange);
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -10px;
+            width: 80px;
+            height: 3px;
+            background-color: var(--soft-sky-blue);
+            border-radius: 5px;
+        }
+
+        .about {
+            background-color: var(--jungle-green); /* Warna hijau hutan */
+        }
+
+        .about .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about p {
+            font-size: 1.1em;
+            color: var(--sand-beige);
+            margin-bottom: 20px;
+        }
+
+        /* --- Features / Services Section --- */
+        .services {
+            background-color: var(--deep-ocean-blue); /* Warna biru laut dalam */
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background-color: rgba(255, 255, 255, 0.08); /* Transparan ringan */
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .service-card i {
+            font-size: 3em;
+            color: var(--soft-sky-blue);
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(135, 206, 235, 0.5); /* Glowing effect */
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            font-size: 0.95em;
+        }
+
+        /* --- Contact Section --- */
+        .contact {
+            background-color: var(--dark-wood); /* Warna coklat gelap */
+        }
+
+        .contact .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact p {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            color: var(--sand-beige);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: var(--text-light);
+            opacity: 0.7;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .contact-form button {
+            background-color: var(--accent-orange);
+            color: var(--white);
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .contact-form button:hover {
+            background-color: var(--soft-sky-blue);
+            color: var(--deep-ocean-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #002640; /* Biru laut sangat gelap */
+            color: var(--text-light);
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9em;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- Responsiveness --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 15px 20px;
+            }
+
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0 15px 10px;
+            }
+
+            .hero h1 {
+                font-size: clamp(2.5em, 8vw, 4em);
+            }
+
+            .hero p {
+                font-size: clamp(0.9em, 2.5vw, 1.2em);
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            section h2 {
+                font-size: 2em;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><i class="fas fa-ship"></i> NINE CALARUNA</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#about">Kisah Kami</a></li>
+                <li><a href="#services">Detail</a></li>
+                <li><a href="#contact">Feedback</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Jelajahi Keajaiban Samudra Bersama Kami</h1>
+            <img src="img1.jpg" alt="photos" width="300px">
+            
+            
+            <p>Rasakan hembusan angin laut dan rimbunnya hutan tropis dalam perjalanan yang tak terlupakan.</p>
+            <a href="#services" class="cta-button">Mulai Petualangan</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2>Kisah Kami</h2>
+            <p>Kami semua adalah saudara, berbeda beda namun kita tetap 1, kami berada di 1 kelas yang sama yaitu 9C. Kelas ini adalah kelas kebanggaan kami, kelas yang mempersatukan kami, dan kelas yang telah banyak mengukir kenangan.</p>
+            <p>Semua kenangan indah tersebut akan tersimpan rapi didalam lubuk hati, dan takkan pernah hilang untuk selamanya.</p>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <h2>Detail</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-water"></i>
+                <h3>Jumlah Murid</h3>
+                <p>Di kelas kami ada 38 murid, 18 murid laki-laki dan 20 murid perempuan.</p>
+                <a href="https://docs.google.com/spreadsheets/d/1Xi0G9kK2P-lyhSObEqoncDp398pM3529YJazds8jGso/edit?usp=drivesdk">E-Presensi
+                <a href="https://docs.google.com/spreadsheets/d/1CvEYEiAR5EkD4RvUodrhuzdBAI7qLO9DWDmmPnrwUzo/edit?usp=drivesdk">E-Jurnal</a>
+            </div>
+                </a>
+            </div>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-tree"></i>
+                <h3>Sosial Media</h3>
+                <p>Instagram Kami @ninecalaruna,
+                Tiktok Kami @calaruna.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3>Slogan Kami</h3>
+                <p>NINE CALARUNA?!
+                SIAP MENJELAJAH DUNIA!!!!.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-fish"></i>
+                <h3>Visi & Misi</h3>
+                <p>Visi kami adalah Menjadi komunitas pembelajar yang unggul dalam prestasi, berkarakter mulia, dan kompetitif dalam ilmu pengetahuan.
+                
+Misi kami adalah 1. Menciptakan lingkungan belajar yang kondusif dan disiplin.
+2. Saling memotivasi untuk mencapai target nilai akademik yang maksimal.
+3. Mengedepankan kejujuran dalam setiap tugas dan ujian.
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Beri Feedback</h2>
+            <p>Siap untuk memulai petualangan anda? Hubungi kami untuk memberi feedback.</p>
+            <form class="contact-form">
+                <input type="text" placeholder="Nama Lengkap">
+                <input type="email" placeholder="Alamat Email">
+                <textarea placeholder="Pesan Anda"></textarea>
+                <button type="submit">Kirim Feedback</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; Nine Calaruna 2025-2026.</p>
+    </footer>
+
+</body>
+</html>
